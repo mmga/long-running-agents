@@ -1,0 +1,91 @@
+Todo Application Specification
+==============================
+
+Build a modern, production-quality Todo application with the following requirements.
+
+## Technology Stack
+- Frontend: React with TypeScript (Vite)
+- Backend: Node.js with Express
+- Database: SQLite (via better-sqlite3)
+- Styling: CSS Modules with a modern, clean design
+
+## Core Features
+
+### 1. Task Management
+- Create new tasks with a title and optional description
+- Edit existing tasks (title and description)
+- Delete tasks with confirmation dialog
+- Mark tasks as complete/incomplete with a checkbox
+- Tasks display creation date and completion date
+
+### 2. Task Organization
+- Assign priority levels to tasks: Low, Medium, High, Urgent
+- Assign due dates to tasks
+- Add tags/labels to tasks (multiple per task)
+- Filter tasks by: All, Active, Completed
+- Filter tasks by priority level
+- Filter tasks by tag
+- Sort tasks by: Creation date, Due date, Priority, Alphabetical
+- Search tasks by title or description
+
+### 3. Task Lists / Categories
+- Create multiple task lists (e.g., "Work", "Personal", "Shopping")
+- Move tasks between lists
+- Delete task lists (with confirmation)
+- Rename task lists
+- Each list shows a count of active tasks
+
+### 4. User Interface
+- Clean, modern design with consistent spacing and typography
+- Responsive layout that works on desktop and mobile
+- Dark mode / Light mode toggle with persistence
+- Smooth animations for task creation, completion, and deletion
+- Drag and drop to reorder tasks within a list
+- Keyboard shortcuts:
+  - Ctrl+N: New task
+  - Ctrl+F: Focus search
+  - Escape: Close modals
+- Toast notifications for actions (task created, deleted, etc.)
+
+### 5. Data Persistence
+- All data stored in SQLite database
+- Tasks persist across page refreshes
+- Theme preference persisted in localStorage
+- Filter and sort preferences persisted per session
+
+### 6. API Design (REST)
+- GET /api/lists - Get all task lists
+- POST /api/lists - Create a new list
+- PUT /api/lists/:id - Update a list
+- DELETE /api/lists/:id - Delete a list
+- GET /api/lists/:listId/tasks - Get tasks for a list
+- POST /api/tasks - Create a new task
+- PUT /api/tasks/:id - Update a task
+- DELETE /api/tasks/:id - Delete a task
+- GET /api/tasks/search?q=term - Search tasks
+- GET /api/tags - Get all tags
+
+### 7. Visual Design Requirements
+- Color palette: Use a modern blue/indigo primary color (#4F46E5)
+- Font: Inter or system font stack
+- Border radius: 8px for cards, 6px for buttons
+- Shadows: Subtle shadows for cards and modals
+- Spacing: Consistent 8px grid system
+- Transitions: 200ms ease for all interactive elements
+- Empty states: Show helpful messages when lists are empty
+- Loading states: Show skeleton screens during data fetching
+- Error states: Show user-friendly error messages
+
+### 8. Accessibility
+- All interactive elements keyboard accessible
+- ARIA labels for buttons and icons
+- Sufficient color contrast (WCAG AA)
+- Focus visible indicators
+- Screen reader friendly task completion announcements
+
+## Development Setup
+- Backend runs on port 3001
+- Frontend runs on port 5173 (Vite default)
+- Frontend proxies API requests to backend
+- Hot module replacement for frontend development
+- SQLite database stored in ./data/todos.db
